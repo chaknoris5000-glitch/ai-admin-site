@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 80" width="64" height="80">
+<defs>
+  <radialGradient id="ball" cx="38%" cy="28%" r="72%"><stop offset="0" stop-color="#ff7a86"/><stop offset=".45" stop-color="#e11d36"/><stop offset="1" stop-color="#8d0a1b"/></radialGradient>
+  <linearGradient id="cap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4c7"/><stop offset=".45" stop-color="#d8a83a"/><stop offset="1" stop-color="#7b4e0b"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#250515" flood-opacity=".45"/></filter>
+</defs>
+<g filter="url(#shadow)">
+  <circle cx="32" cy="45" r="23" fill="url(#ball)"/>
+  <ellipse cx="24" cy="35" rx="7" ry="10" fill="#fff" opacity=".23" transform="rotate(-22 24 35)"/>
+  <ellipse cx="22" cy="32" rx="2.5" ry="5" fill="#fff" opacity=".28" transform="rotate(-22 22 32)"/>
+  <rect x="25" y="12" width="14" height="10" rx="3" fill="url(#cap)"/>
+  <rect x="28" y="8" width="8" height="6" rx="2.5" fill="none" stroke="url(#cap)" stroke-width="2"/>
+  <path d="M25 20 Q32 24 39 20" fill="none" stroke="#fff1b8" stroke-opacity=".55" stroke-width="1.2"/>
+  <path d="M17 50 Q22 64 34 68" fill="none" stroke="#ff6975" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>
+</g>
+</svg>
