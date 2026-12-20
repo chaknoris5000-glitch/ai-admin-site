@@ -3277,7 +3277,7 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
     try { sessionStorage.setItem('holidayChatOpenCount', String(count + 1)); } catch(e) {}
   }
   bubble.addEventListener('click', function(){ openWidget(false); });
-  setInterval(function(){ if (widget.style.display === 'none') openWidget(true); }, 30000);
+  setInterval(function(){ if (widget.style.display === 'none') openWidget(true); }, 20000);
   closeBtn.addEventListener('click', function() {
     widget.style.display = 'none';
     bubble.style.display = 'flex';
