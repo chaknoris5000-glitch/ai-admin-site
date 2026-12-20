@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+<defs>
+  <linearGradient id="star" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e7dcff"/><stop offset="1" stop-color="#b79cff"/></linearGradient>
+  <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g filter="url(#glow)">
+  <path d="M16 3 C18.2 11.2 20.8 13.8 29 16 C20.8 18.2 18.2 20.8 16 29 C13.8 20.8 11.2 18.2 3 16 C11.2 13.8 13.8 11.2 16 3 Z" fill="url(#star)"/>
+  <path d="M25 3 C25.7 5.8 26.7 6.8 29.5 7.5 C26.7 8.2 25.7 9.2 25 12 C24.3 9.2 23.3 8.2 20.5 7.5 C23.3 6.8 24.3 5.8 25 3 Z" fill="#f4edff" opacity=".9"/>
+  <path d="M7 22 C7.6 24.2 8.4 25 10.6 25.6 C8.4 26.2 7.6 27 7 29.2 C6.4 27 5.6 26.2 3.4 25.6 C5.6 25 6.4 24.2 7 22 Z" fill="#e8dcff" opacity=".8"/>
+  <circle cx="26" cy="21" r="2.2" fill="#b79cff" opacity=".65"/>
+  <circle cx="26" cy="21" r="1" fill="#fff"/>
+</g>
+</svg>
