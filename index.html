@@ -3335,6 +3335,11 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
     sessionId = 'sess_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
     localStorage.setItem('chat_session_id', sessionId);
   }
+  var visitorId = localStorage.getItem('visitor_id');
+  if (!visitorId) {
+    visitorId = sessionId;
+    localStorage.setItem('visitor_id', visitorId);
+  }
 
   var tgBtn = document.getElementById('tgBtn');
   var refForTg = '';
@@ -3484,7 +3489,7 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
     fetch(SERVER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: text, session_id: sessionId, context: 'Диалог в виджете на сайте. Бот написал: «Привет, хочешь подарочек на новый год?😊🎁». Клиент отвечает на вопрос о подарке. В новогоднем мешке — бесплатное подключение и 7 тестовых дней. Учитывай этот контекст и продолжай разговор, не начинай с приветствия.' })
+      body: JSON.stringify({ message: text, session_id: sessionId, visitor_id: visitorId, context: 'Диалог в виджете на сайте. Бот написал: «Привет, хочешь подарочек на новый год?😊🎁». Клиент отвечает на вопрос о подарке. В новогоднем мешке — бесплатное подключение и 7 тестовых дней. Учитывай этот контекст и продолжай разговор, не начинай с приветствия.' })
     })
       .then(function(r) { return r.json(); })
       .then(function(data) {
