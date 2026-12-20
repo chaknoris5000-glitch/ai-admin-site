@@ -3323,7 +3323,9 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
   }
 
   var tgBtn = document.getElementById('tgBtn');
-  tgBtn.href = 'https://t.me/' + TELEGRAM_BOT + '?start=' + sessionId;
+  var refForTg = '';
+  try { refForTg = (new URLSearchParams(location.search).get('ref') || localStorage.getItem('ref_code') || '').toUpperCase(); } catch(e) {}
+  tgBtn.href = 'https://t.me/' + TELEGRAM_BOT + '?start=' + (refForTg ? 'ref_' + refForTg + '_' : '') + sessionId;
 
   var bubble = document.getElementById('chatBubble');
   var widget = document.getElementById('chatWidget');
@@ -3906,5 +3908,33 @@ body,button,input,textarea,select,.vb-r8q,.vb-r8q *{font-family:'Inter',-apple-s
   .vb-r8q-header__btn--ghost{display:none!important}
 }
 </style>
+
+<script id="mainbot-ref-visits">
+(function(){
+  function getRef(){
+    try {
+      var p = new URLSearchParams(location.search);
+      var r = (p.get('ref') || '').toUpperCase();
+      if (r) localStorage.setItem('ref_code', r);
+      return (r || localStorage.getItem('ref_code') || '').toUpperCase();
+    } catch(e) { return ''; }
+  }
+  function logVisit(){
+    var ref = getRef();
+    if (!ref) return;
+    try { if (new URLSearchParams(location.search).get('from') === 'ref') return; } catch(e) {}
+    var key = 'ref_visit_' + ref;
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch(e) {}
+    try {
+      fetch(location.origin + '/api/partner/visit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ref: ref, path: location.pathname + location.search })
+      }).catch(function(){});
+    } catch(e) {}
+  }
+  logVisit();
+})();
+</script>
 
 </body> </html>
