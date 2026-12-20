@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b78ff"/><stop offset=".55" stop-color="#6c4cf1"/><stop offset="1" stop-color="#32136f"/></linearGradient>
+  <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="120"><stop offset="0" stop-color="#9b78ff"/><stop offset=".55" stop-color="#6c4cf1"/><stop offset="1" stop-color="#32136f"/></linearGradient>
   <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset=".55" stop-color="#e11d3a"/><stop offset="1" stop-color="#9e0f1f"/></linearGradient>
   <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#180a38" flood-opacity=".5"/></filter>
 </defs>
-<circle cx="60" cy="60" r="56" fill="url(#bg)"/><circle cx="60" cy="60" r="55" fill="none" stroke="#d9c8ff" stroke-opacity=".25" stroke-width="1.5"/>
+<path d="M24 98 C20 109 13 117 8 119 C20 119 36 111 48 102 Z" fill="url(#bg)"/><circle cx="60" cy="60" r="56" fill="url(#bg)"/><circle cx="60" cy="60" r="55" fill="none" stroke="#d9c8ff" stroke-opacity=".25" stroke-width="1.5"/>
 
 <g fill="#ffd166">
   <path d="M18 20 L21 27 L28 30 L21 33 L18 40 L15 33 L8 30 L15 27 Z"/>
