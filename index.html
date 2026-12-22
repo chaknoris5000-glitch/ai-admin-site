@@ -3361,7 +3361,7 @@ document.addEventListener('DOMContentLoaded',t_setvisRecs);}})();</script><!-- Y
 </style> <!-- nominify end --> </div> <script>(()=>{const record=document.getElementById('rec4607172203');if(!record) {return;}
 const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const anchors=Array.from(elements,element=>({element,parentNode:element.parentNode,anchorName:element.getAttribute('data-vibeblock-anchor'),}));for(const {element,parentNode,anchorName} of anchors) {if(!anchorName) continue;const anchor=document.createElement('a');anchor.name=anchorName;anchor.setAttribute('style','font-size:0');parentNode.insertBefore(anchor,element);}})();</script> </div> <div id="rec4616483903" class="r t-rec" style=" " data-animationappear="off" data-record-type="131"> <!-- T123 --> <div class="t123"> <div class="t-container_100 "> <div class="t-width t-width_100 "> <!-- nominify begin --> <div id="chatBubble" style="position:fixed;bottom:20px;right:20px;width:60px;height:60px;border-radius:50%;background:#6c4cf1;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;z-index:99999;box-shadow:0 4px 20px rgba(108,76,241,0.5);animation:pulse 2s infinite;"><img class="vb-ai-bubble-img" src="assets/ai-santa.svg" alt="AI-Администратор"></div> <div id="chatWidget" style="display:none;position:fixed;bottom:20px;right:20px;width:340px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.18);font-family:Arial,sans-serif;z-index:99999;box-sizing:border-box;"> <div style="background:#6c4cf1;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;"> <div style="width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;color:#6c4cf1;flex-shrink:0;"><img class="vb-ai-mini" src="assets/ai-santa.svg" alt=""></div> <div style="line-height:1.2;flex:1;"> <div style="font-size:15px;font-weight:bold;">AI-Администратор</div> <div style="font-size:12px;opacity:0.85;display:flex;align-items:center;gap:5px;"> <span id="chatOnlineDot" style="width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block;"></span>
         <span id="chatOnlineText">Онлайн</span>
-      </div> </div> <div id="chatClose" style="cursor:pointer;font-size:22px;line-height:1;padding:0 4px;">×</div> </div> <div style="padding:14px;background:#f7f9f8;box-sizing:border-box;"> <div id="chatMessages" style="height:240px;overflow-y:auto;margin-bottom:10px;font-size:14px;padding:4px;"> <div style="display:flex;gap:8px;margin-bottom:10px;align-items:flex-start;"> <div style="width:28px;height:28px;border-radius:50%;background:#6c4cf1;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;"><img class="vb-ai-mini" src="assets/ai-santa.svg" alt=""></div> <div style="background:#fff;color:#222;padding:8px 12px;border-radius:12px;border-top-left-radius:4px;max-width:80%;box-shadow:0 1px 3px rgba(0,0,0,0.05);">Привет, хочешь подарочек на новый год?😊🎁</div> </div> </div> <div id="chatPending" class="vb-chat-pending" style="display:none"><span id="chatPendingName"></span><button id="chatPendingRemove" type="button" aria-label="Убрать файл">×</button></div>
+      </div> </div> <button id="chatLocation" type="button" aria-label="Отправить геолокацию" title="Отправить геолокацию"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg></button><div id="chatClose" style="cursor:pointer;font-size:22px;line-height:1;padding:0 4px;">×</div> </div> <div style="padding:14px;background:#f7f9f8;box-sizing:border-box;"> <div id="chatMessages" style="height:240px;overflow-y:auto;margin-bottom:10px;font-size:14px;padding:4px;"> <div style="display:flex;gap:8px;margin-bottom:10px;align-items:flex-start;"> <div style="width:28px;height:28px;border-radius:50%;background:#6c4cf1;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;"><img class="vb-ai-mini" src="assets/ai-santa.svg" alt=""></div> <div style="background:#fff;color:#222;padding:8px 12px;border-radius:12px;border-top-left-radius:4px;max-width:80%;box-shadow:0 1px 3px rgba(0,0,0,0.05);">Привет, хочешь подарочек на новый год?😊🎁</div> </div> </div> <div id="chatPending" class="vb-chat-pending" style="display:none"><span id="chatPendingName"></span><button id="chatPendingRemove" type="button" aria-label="Убрать файл">×</button></div>
 <div class="vb-chat-compose">
   <div id="chatRecording" class="vb-chat-recording" style="display:none"><span class="vb-chat-recording__dot"></span><span id="chatRecordingLabel">Идёт запись</span><span id="chatRecordingTime">0:00</span><span class="vb-chat-recording__wave"><i></i><i></i><i></i><i></i><i></i></span></div>
 
@@ -3432,7 +3432,7 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
   var chatPendingRemove = document.getElementById('chatPendingRemove');
   var pendingFile = null;
   var recording = false, voiceHeld = false, recorder = null, recordChunks = [], recordTimer = null;
-  var engaged = false;
+  var engaged = false, gettingLocation = false;
   try { engaged = sessionStorage.getItem('holidayChatEngaged') === '1'; } catch(e) {}
   function markEngaged(){ engaged = true; try { sessionStorage.setItem('holidayChatEngaged', '1'); } catch(e) {} }
 
@@ -3461,6 +3461,34 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
     closeCamera();
     widget.style.display = 'none';
     bubble.style.display = 'flex';
+  });
+  var locBtn = document.getElementById('chatLocation');
+  if (locBtn) locBtn.addEventListener('click', function() {
+    if (gettingLocation) return;
+    if (!navigator.geolocation) { addBotMessage('Геолокация не поддерживается этим браузером.'); return; }
+    gettingLocation = true;
+    setBotStatus('Определяю местоположение...', true);
+    navigator.geolocation.getCurrentPosition(function(pos) {
+      var lat = Number(pos.coords.latitude), lon = Number(pos.coords.longitude);
+      fetch('/tilda/location', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ lat: lat, lon: lon, session_id: sessionId, visitor_id: visitorId })
+      }).then(function(r) { return r.json(); }).then(function(data) {
+        if (data && data.error) throw new Error(data.error);
+        var mapLink = (data && data.mapLink) || ('https://yandex.ru/maps/?pt=' + lon + ',' + lat + '&z=16');
+        addUserMessage('Моя геолокация: ' + mapLink);
+        addBotMessage('Геолокация получена. Теперь можно попросить: «Построй маршрут до ...».');
+        setBotStatus('Онлайн', false);
+      }).catch(function() {
+        addBotMessage('Не удалось сохранить геолокацию. Попробуйте ещё раз.');
+        setBotStatus('Онлайн', false);
+      }).then(function() { gettingLocation = false; });
+    }, function() {
+      addBotMessage('Не удалось получить геолокацию. Разрешите доступ в браузере и попробуйте снова.');
+      setBotStatus('Онлайн', false);
+      gettingLocation = false;
+    }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
   });
 
   function addUserMessage(text) {
@@ -5021,5 +5049,10 @@ body.vb-santa-modal-open{overflow:hidden}
 #chatMic svg{width:21px!important;height:21px!important}
 .vb-chat-attach-menu svg{width:18px;height:18px;flex:0 0 auto}
 .vb-chat-attach-menu button{align-items:center}
+</style>
+<style id="mainbot-widget-location">
+#chatLocation{background:transparent;border:0;color:#fff;cursor:pointer;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0;margin-right:2px;opacity:.85;flex:0 0 auto}
+#chatLocation:hover{opacity:1}
+#chatLocation svg{width:18px;height:18px}
 </style>
 </body> </html>
