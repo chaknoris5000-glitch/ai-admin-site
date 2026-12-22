@@ -3363,12 +3363,14 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
         Онлайн
       </div> </div> <div id="chatClose" style="cursor:pointer;font-size:22px;line-height:1;padding:0 4px;">×</div> </div> <div style="padding:14px;background:#f7f9f8;box-sizing:border-box;"> <div id="chatMessages" style="height:240px;overflow-y:auto;margin-bottom:10px;font-size:14px;padding:4px;"> <div style="display:flex;gap:8px;margin-bottom:10px;align-items:flex-start;"> <div style="width:28px;height:28px;border-radius:50%;background:#6c4cf1;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;"><img class="vb-ai-mini" src="assets/ai-santa.svg" alt=""></div> <div style="background:#fff;color:#222;padding:8px 12px;border-radius:12px;border-top-left-radius:4px;max-width:80%;box-shadow:0 1px 3px rgba(0,0,0,0.05);">Привет, хочешь подарочек на новый год?😊🎁</div> </div> </div> <div id="chatPending" class="vb-chat-pending" style="display:none"><span id="chatPendingName"></span><button id="chatPendingRemove" type="button" aria-label="Убрать файл">×</button></div>
 <div class="vb-chat-compose">
-  <textarea id="chatInput" placeholder="Сообщение, фото или документ" style="width:100%;height:48px;box-sizing:border-box;padding:10px 88px 10px 12px;border:1px solid #e0e0e0;border-radius:10px;resize:none;font-family:inherit;font-size:14px;outline:none;background:#fff;"></textarea>
+  <textarea id="chatInput" placeholder="Сообщение, фото, документ" style="width:100%;height:48px;box-sizing:border-box;padding:10px 88px 10px 12px;border:1px solid #e0e0e0;border-radius:10px;resize:none;font-family:inherit;font-size:14px;outline:none;background:#fff;"></textarea>
   <button id="chatAttach" type="button" class="vb-chat-attach" aria-label="Прикрепить файл" title="Прикрепить файл"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a5 5 0 0 1-7.07-7.07l9.19-9.19a3.5 3.5 0 0 1 4.95 4.95l-9.19 9.19a2 2 0 0 1-2.83-2.83l8.49-8.49"></path></svg></button>
+  <button id="chatCamera" type="button" class="vb-chat-camera" aria-label="Сделать фото" title="Сделать фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg></button>
+  <input id="chatPhoto" type="file" accept="image/*" capture="environment" style="display:none">
   <input id="chatFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.pdf,.docx,.xlsx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/plain" style="display:none">
   <button id="chatMic" type="button" class="vb-chat-mic" aria-label="Голосовое сообщение" title="Голосовое сообщение"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line><line x1="8" y1="22" x2="16" y2="22"></line></svg></button>
   <button id="chatSend" type="button" class="vb-chat-arrow" style="display:none" aria-label="Отправить" title="Отправить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></button>
-</div> <a id="tgBtn" href="https://t.me/vadim602_bot?start=site" target="_blank" style="display:block;width:100%;padding:11px;margin-top:8px;background:#229ED9;color:#fff;border:none;border-radius:10px;cursor:pointer;font-size:14px;text-align:center;text-decoration:none;box-sizing:border-box;font-weight:bold;"><svg class="vb-ai-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2" /></svg> Продолжить в Telegram</a> <div id="chatStatus" style="font-size:12px;margin-top:6px;color:#777;text-align:center;"></div> </div> </div> <style>
+</div> <a id="tgBtn" href="https://t.me/vadim602_bot?start=site" target="_blank" style="display:block;width:100%;padding:11px;margin-top:8px;background:#229ED9;color:#fff;border:none;border-radius:10px;cursor:pointer;font-size:14px;text-align:center;text-decoration:none;box-sizing:border-box;font-weight:bold;"><svg class="vb-ai-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2" /></svg> Продолжить в Telegram</a> <div id="chatStatus" style="display:none;"></div> </div> </div> <style>
 @keyframes pulse {
   0% { box-shadow: 0 4px 20px rgba(108,76,241,0.5), 0 0 0 0 rgba(108,76,241,0.7); }
   70% { box-shadow: 0 4px 20px rgba(108,76,241,0.5), 0 0 0 15px rgba(108,76,241,0); }
@@ -3405,6 +3407,8 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
   var chatMic = document.getElementById('chatMic');
   var chatAttach = document.getElementById('chatAttach');
   var chatFileInput = document.getElementById('chatFile');
+  var chatCamera = document.getElementById('chatCamera');
+  var chatPhotoInput = document.getElementById('chatPhoto');
   var chatPending = document.getElementById('chatPending');
   var chatPendingName = document.getElementById('chatPendingName');
   var chatPendingRemove = document.getElementById('chatPendingRemove');
@@ -3723,6 +3727,14 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
   if (chatAttach && chatFileInput) {
     chatAttach.addEventListener('click', function() { chatFileInput.click(); });
     chatFileInput.addEventListener('change', function() {
+      var f = this.files && this.files[0];
+      if (f) setPendingFile(f);
+      this.value = '';
+    });
+  }
+  if (chatCamera && chatPhotoInput) {
+    chatCamera.addEventListener('click', function() { chatPhotoInput.click(); });
+    chatPhotoInput.addEventListener('change', function() {
       var f = this.files && this.files[0];
       if (f) setPendingFile(f);
       this.value = '';
@@ -4696,5 +4708,15 @@ body.vb-santa-modal-open{overflow:hidden}
 .vb-chat-pending span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
 .vb-chat-pending button{flex:0 0 auto;border:0;background:transparent;color:#7a6d92;font-size:18px;line-height:1;cursor:pointer;padding:0 2px}
 .vb-chat-pending button:hover{color:#c81e41}
+</style>
+<style id="mainbot-composer-final">
+#chatStatus{display:none!important}
+.vb-chat-attach,.vb-chat-camera{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:#6c4cf1;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;z-index:2;transition:background .2s ease}
+.vb-chat-attach{left:8px}
+.vb-chat-camera{left:42px}
+.vb-chat-attach:hover,.vb-chat-camera:hover{background:#f1edff}
+.vb-chat-attach svg,.vb-chat-camera svg{width:18px;height:18px}
+.vb-chat-compose textarea#chatInput{padding:14px 48px 14px 80px!important;line-height:20px!important;font-size:12.5px!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none}
+.vb-chat-compose textarea#chatInput::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 </style>
 </body> </html>
