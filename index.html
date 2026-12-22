@@ -4294,6 +4294,12 @@ body.vb-santa-modal-open{overflow:hidden}
     });
   }
   setTimeout(function(){ cycle(); startCycle(); }, 5000);
+  try {
+    var pageParams = new URLSearchParams(location.search);
+    if (pageParams.get('partner') === '1' || pageParams.get('open') === 'partner') {
+      setTimeout(function(){ openPartnerRegistration(); }, 120);
+    }
+  } catch (e) {}
 })();
 </script>
 <style id="mainbot-hero-list-size">
