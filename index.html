@@ -3361,9 +3361,12 @@ document.addEventListener('DOMContentLoaded',t_setvisRecs);}})();</script><!-- Y
 </style> <!-- nominify end --> </div> <script>(()=>{const record=document.getElementById('rec4607172203');if(!record) {return;}
 const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const anchors=Array.from(elements,element=>({element,parentNode:element.parentNode,anchorName:element.getAttribute('data-vibeblock-anchor'),}));for(const {element,parentNode,anchorName} of anchors) {if(!anchorName) continue;const anchor=document.createElement('a');anchor.name=anchorName;anchor.setAttribute('style','font-size:0');parentNode.insertBefore(anchor,element);}})();</script> </div> <div id="rec4616483903" class="r t-rec" style=" " data-animationappear="off" data-record-type="131"> <!-- T123 --> <div class="t123"> <div class="t-container_100 "> <div class="t-width t-width_100 "> <!-- nominify begin --> <div id="chatBubble" style="position:fixed;bottom:20px;right:20px;width:60px;height:60px;border-radius:50%;background:#6c4cf1;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;z-index:99999;box-shadow:0 4px 20px rgba(108,76,241,0.5);animation:pulse 2s infinite;"><img class="vb-ai-bubble-img" src="assets/ai-santa.svg" alt="AI-Администратор"></div> <div id="chatWidget" style="display:none;position:fixed;bottom:20px;right:20px;width:340px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.18);font-family:Arial,sans-serif;z-index:99999;box-sizing:border-box;"> <div style="background:#6c4cf1;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;"> <div style="width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;color:#6c4cf1;flex-shrink:0;"><img class="vb-ai-mini" src="assets/ai-santa.svg" alt=""></div> <div style="line-height:1.2;flex:1;"> <div style="font-size:15px;font-weight:bold;">AI-Администратор</div> <div style="font-size:12px;opacity:0.85;display:flex;align-items:center;gap:5px;"> <span style="width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block;"></span>
         Онлайн
-      </div> </div> <div id="chatClose" style="cursor:pointer;font-size:22px;line-height:1;padding:0 4px;">×</div> </div> <div style="padding:14px;background:#f7f9f8;box-sizing:border-box;"> <div id="chatMessages" style="height:240px;overflow-y:auto;margin-bottom:10px;font-size:14px;padding:4px;"> <div style="display:flex;gap:8px;margin-bottom:10px;align-items:flex-start;"> <div style="width:28px;height:28px;border-radius:50%;background:#6c4cf1;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;"><img class="vb-ai-mini" src="assets/ai-santa.svg" alt=""></div> <div style="background:#fff;color:#222;padding:8px 12px;border-radius:12px;border-top-left-radius:4px;max-width:80%;box-shadow:0 1px 3px rgba(0,0,0,0.05);">Привет, хочешь подарочек на новый год?😊🎁</div> </div> </div> <div class="vb-chat-compose">
-  <textarea id="chatInput" placeholder="Введите сообщение" style="width:100%;height:48px;box-sizing:border-box;padding:10px 88px 10px 12px;border:1px solid #e0e0e0;border-radius:10px;resize:none;font-family:inherit;font-size:14px;outline:none;background:#fff;"></textarea>
-  <button id="chatMic" type="button" class="vb-chat-mic" aria-label="Голосовой ввод" title="Голосовой ввод"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line><line x1="8" y1="22" x2="16" y2="22"></line></svg></button>
+      </div> </div> <div id="chatClose" style="cursor:pointer;font-size:22px;line-height:1;padding:0 4px;">×</div> </div> <div style="padding:14px;background:#f7f9f8;box-sizing:border-box;"> <div id="chatMessages" style="height:240px;overflow-y:auto;margin-bottom:10px;font-size:14px;padding:4px;"> <div style="display:flex;gap:8px;margin-bottom:10px;align-items:flex-start;"> <div style="width:28px;height:28px;border-radius:50%;background:#6c4cf1;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;"><img class="vb-ai-mini" src="assets/ai-santa.svg" alt=""></div> <div style="background:#fff;color:#222;padding:8px 12px;border-radius:12px;border-top-left-radius:4px;max-width:80%;box-shadow:0 1px 3px rgba(0,0,0,0.05);">Привет, хочешь подарочек на новый год?😊🎁</div> </div> </div> <div id="chatPending" class="vb-chat-pending" style="display:none"><span id="chatPendingName"></span><button id="chatPendingRemove" type="button" aria-label="Убрать файл">×</button></div>
+<div class="vb-chat-compose">
+  <textarea id="chatInput" placeholder="Сообщение, фото или документ" style="width:100%;height:48px;box-sizing:border-box;padding:10px 88px 10px 12px;border:1px solid #e0e0e0;border-radius:10px;resize:none;font-family:inherit;font-size:14px;outline:none;background:#fff;"></textarea>
+  <button id="chatAttach" type="button" class="vb-chat-attach" aria-label="Прикрепить файл" title="Прикрепить файл"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a5 5 0 0 1-7.07-7.07l9.19-9.19a3.5 3.5 0 0 1 4.95 4.95l-9.19 9.19a2 2 0 0 1-2.83-2.83l8.49-8.49"></path></svg></button>
+  <input id="chatFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.pdf,.docx,.xlsx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/plain" style="display:none">
+  <button id="chatMic" type="button" class="vb-chat-mic" aria-label="Голосовое сообщение" title="Голосовое сообщение"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line><line x1="8" y1="22" x2="16" y2="22"></line></svg></button>
   <button id="chatSend" type="button" class="vb-chat-arrow" aria-label="Отправить" title="Отправить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></button>
 </div> <a id="tgBtn" href="https://t.me/vadim602_bot?start=site" target="_blank" style="display:block;width:100%;padding:11px;margin-top:8px;background:#229ED9;color:#fff;border:none;border-radius:10px;cursor:pointer;font-size:14px;text-align:center;text-decoration:none;box-sizing:border-box;font-weight:bold;"><svg class="vb-ai-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2" /></svg> Продолжить в Telegram</a> <div id="chatStatus" style="font-size:12px;margin-top:6px;color:#777;text-align:center;"></div> </div> </div> <style>
 @keyframes pulse {
@@ -3399,6 +3402,14 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
   var sendBtn = document.getElementById('chatSend');
   var messages = document.getElementById('chatMessages');
   var status = document.getElementById('chatStatus');
+  var chatMic = document.getElementById('chatMic');
+  var chatAttach = document.getElementById('chatAttach');
+  var chatFileInput = document.getElementById('chatFile');
+  var chatPending = document.getElementById('chatPending');
+  var chatPendingName = document.getElementById('chatPendingName');
+  var chatPendingRemove = document.getElementById('chatPendingRemove');
+  var pendingFile = null;
+  var recording = false, recorder = null, recordChunks = [], recordTimer = null;
   var engaged = false;
   try { engaged = sessionStorage.getItem('holidayChatEngaged') === '1'; } catch(e) {}
   function markEngaged(){ engaged = true; try { sessionStorage.setItem('holidayChatEngaged', '1'); } catch(e) {} }
@@ -3528,6 +3539,7 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
 
   function sendMessage() {
     var text = input.value.trim();
+    if (pendingFile) { sendFile(pendingFile, text); return; }
     if (!text) return;
     markEngaged();
     addUserMessage(text);
@@ -3555,6 +3567,166 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
       });
   }
 
+  function setStatus(text) { if (status) status.textContent = text || ''; }
+  function fileKind(file) {
+    var name = String((file && file.name) || '').toLowerCase();
+    var type = String((file && file.type) || '').toLowerCase();
+    if (/^image\/(jpeg|png|webp|gif)$/.test(type) || /\.(jpe?g|png|webp|gif)$/.test(name)) return 'image';
+    if (/\.(pdf|docx|xlsx|txt)$/.test(name) || /application\/pdf|wordprocessingml|spreadsheetml|text\/plain/.test(type)) return 'doc';
+    return '';
+  }
+  function fileToDataURL(file) {
+    return new Promise(function(resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function() { resolve(String(reader.result || '')); };
+      reader.onerror = function() { reject(new Error('Не удалось прочитать файл')); };
+      reader.readAsDataURL(file);
+    });
+  }
+  function imageToDataURL(file) {
+    return new Promise(function(resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function() {
+        var img = new Image();
+        img.onload = function() {
+          try {
+            var max = 1600, w = img.naturalWidth || img.width || 1, h = img.naturalHeight || img.height || 1;
+            var scale = Math.min(1, max / Math.max(w, h));
+            var canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(w * scale));
+            canvas.height = Math.max(1, Math.round(h * scale));
+            var ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.86));
+          } catch (e) { reject(e); }
+        };
+        img.onerror = function() { reject(new Error('Не удалось открыть изображение')); };
+        img.src = String(reader.result || '');
+      };
+      reader.onerror = function() { reject(new Error('Не удалось прочитать изображение')); };
+      reader.readAsDataURL(file);
+    });
+  }
+  function prepareFile(file) {
+    var kind = fileKind(file);
+    return kind === 'image' ? imageToDataURL(file) : fileToDataURL(file);
+  }
+  function clearPending() {
+    pendingFile = null;
+    if (chatPending) chatPending.style.display = 'none';
+    if (chatPendingName) chatPendingName.textContent = '';
+    if (chatFileInput) chatFileInput.value = '';
+  }
+  function setPendingFile(file) {
+    var kind = fileKind(file);
+    if (!kind) { setStatus('Можно прикрепить фото, PDF, DOCX, XLSX или TXT'); return; }
+    if (file.size > 15 * 1024 * 1024) { setStatus('Файл слишком большой — до 15 МБ'); return; }
+    pendingFile = file;
+    if (chatPendingName) chatPendingName.textContent = file.name || 'файл';
+    if (chatPending) chatPending.style.display = 'flex';
+    setStatus('Файл прикреплён. Напишите вопрос или нажмите «Отправить».');
+    try { input.focus(); } catch (e) {}
+  }
+  function cleanReply(raw) {
+    return String(raw || '').replace(/\[SCROLL:[^\]]*\]/g, '').replace(/\[LEAD_SAVE\]|\[NAME:[^\]]*\]|\[PHONE:[^\]]*\]|\[PROBLEM:[^\]]*\]/g, '').trim();
+  }
+  function sendFile(file, caption) {
+    var kind = fileKind(file);
+    if (!kind) { setStatus('Формат файла не поддерживается'); return; }
+    markEngaged();
+    addUserMessage('📎 ' + (file.name || 'файл') + (caption ? '\n' + caption : ''));
+    clearPending();
+    input.value = '';
+    setStatus(kind === 'image' ? 'Смотрю изображение...' : 'Читаю документ...');
+    prepareFile(file).then(function(dataUrl) {
+      return fetch('/tilda/message-media', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ data: dataUrl, name: file.name || 'файл', mime: file.type || '', message: caption, session_id: sessionId, visitor_id: visitorId, context: 'Диалог в виджете на сайте. Клиент прислал файл и задаёт вопрос. Учитывай вложение и продолжай разговор без приветствия.' })
+      });
+    }).then(function(r) { return r.json(); }).then(function(data) {
+      if (data && data.error) throw new Error(data.error);
+      var rawReply = data.reply || 'Нет ответа';
+      handleScroll(rawReply);
+      addBotMessage(cleanReply(rawReply));
+      setStatus('');
+    }).catch(function(err) {
+      addBotMessage('Не удалось обработать файл. ' + ((err && err.message) || 'Попробуйте ещё раз.'));
+      setStatus('');
+    });
+  }
+  function startVoice() {
+    if (recording) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      setStatus('Голосовой ввод не поддерживается этим браузером');
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+      var types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'];
+      var mime = '';
+      for (var i = 0; i < types.length; i++) {
+        try { if (MediaRecorder.isTypeSupported(types[i])) { mime = types[i]; break; } } catch (e) {}
+      }
+      var mr;
+      try { mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
+      catch (e) { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (x) {} setStatus('Не удалось запустить запись'); return; }
+      recorder = mr; recordChunks = [];
+      mr.ondataavailable = function(e) { if (e.data && e.data.size) recordChunks.push(e.data); };
+      mr.onstop = function() {
+        recording = false;
+        if (chatMic) chatMic.classList.remove('active');
+        clearTimeout(recordTimer);
+        try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+        var blob = new Blob(recordChunks, { type: mr.mimeType || 'audio/webm' });
+        recordChunks = [];
+        if (!blob.size) { setStatus('Не удалось записать голос'); return; }
+        if (blob.size > 12 * 1024 * 1024) { setStatus('Голосовое слишком длинное'); return; }
+        setStatus('Распознаю голос...');
+        fileToDataURL(blob).then(function(dataUrl) {
+          return fetch('/tilda/voice', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ data: dataUrl, session_id: sessionId, visitor_id: visitorId, context: 'Диалог в виджете на сайте. Клиент прислал голосовое сообщение. Учитывай расшифровку и продолжай разговор без приветствия.' })
+          });
+        }).then(function(r) { return r.json(); }).then(function(data) {
+          if (data && data.error) throw new Error(data.error);
+          addUserMessage('🎤 ' + (data.transcript || 'Голосовое сообщение'));
+          var rawReply = data.reply || 'Нет ответа';
+          handleScroll(rawReply);
+          addBotMessage(cleanReply(rawReply));
+          setStatus('');
+        }).catch(function(err) {
+          addBotMessage('Не удалось распознать голос. ' + ((err && err.message) || 'Попробуйте ещё раз.'));
+          setStatus('');
+        });
+      };
+      mr.start();
+      recording = true;
+      if (chatMic) chatMic.classList.add('active');
+      setStatus('Говорите... Нажмите микрофон ещё раз, чтобы отправить.');
+      recordTimer = setTimeout(function() { if (recording) { try { mr.stop(); } catch (e) {} } }, 60000);
+    }).catch(function() {
+      setStatus('Нет доступа к микрофону');
+    });
+  }
+  if (chatAttach && chatFileInput) {
+    chatAttach.addEventListener('click', function() { chatFileInput.click(); });
+    chatFileInput.addEventListener('change', function() {
+      var f = this.files && this.files[0];
+      if (f) setPendingFile(f);
+      this.value = '';
+    });
+  }
+  if (chatPendingRemove) {
+    chatPendingRemove.addEventListener('click', function() { clearPending(); setStatus(''); });
+  }
+  if (chatMic) {
+    chatMic.addEventListener('click', function() {
+      if (recording) { try { if (recorder) recorder.stop(); } catch (e) {} }
+      else startVoice();
+    });
+  }
   sendBtn.addEventListener('click', sendMessage);
   input.addEventListener('keydown', function(e) {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -3881,37 +4053,7 @@ body,button,input,textarea,select,.vb-r8q,.vb-r8q *{font-family:'Inter',-apple-s
 #chatSend{width:34px!important;padding:0!important;margin:0!important;font-size:0!important}
 .vb-r8q-footer{margin-bottom:-20px!important}
 </style>
-<script>
-(function(){
-  var mic=document.getElementById('chatMic');
-  var input=document.getElementById('chatInput');
-  var status=document.getElementById('chatStatus');
-  if(!mic||!input) return;
-  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  var rec=null, listening=false;
-  function setStatus(t){ if(status) status.textContent=t; }
-  if(!SR){
-    mic.addEventListener('click',function(){ setStatus('Голосовой ввод не поддерживается в этом браузере'); setTimeout(function(){ if(status&&status.textContent.indexOf('не поддерживается')>=0) setStatus(''); },2500); });
-    return;
-  }
-  mic.addEventListener('click',function(){
-    if(listening){ try{rec.stop();}catch(e){} return; }
-    rec=new SR(); rec.lang='ru-RU'; rec.interimResults=true; rec.continuous=false;
-    var base=input.value.trim();
-    rec.onstart=function(){ listening=true; mic.classList.add('active'); setStatus('Слушаю...'); };
-    rec.onresult=function(e){
-      var t='';
-      for(var i=e.resultIndex;i<e.results.length;i++) t+=e.results[i][0].transcript;
-      input.value=(base?base+' ':'')+t.trim();
-      input.focus();
-      try{ input.setSelectionRange(input.value.length,input.value.length); }catch(e) {}
-    };
-    rec.onerror=function(){ setStatus('Не удалось распознать голос'); };
-    rec.onend=function(){ listening=false; mic.classList.remove('active'); if(status&&status.textContent==='Слушаю...') setStatus(''); };
-    try{ rec.start(); }catch(e){ setStatus('Не удалось запустить микрофон'); }
-  });
-})();
-</script>
+
 
 
 <style id="mainbot-demo-glow">
@@ -4520,5 +4662,15 @@ body.vb-santa-modal-open{overflow:hidden}
 @media (max-width:720px){
   #vb-r8q-hero-title{font-size:clamp(23px,5.4vw,34px)!important}
 }
+</style>
+<style id="mainbot-widget-media">
+.vb-chat-compose textarea{padding-left:46px!important}
+.vb-chat-attach{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:#6c4cf1;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;z-index:2;transition:background .2s ease}
+.vb-chat-attach:hover{background:#f1edff}
+.vb-chat-attach svg{width:18px;height:18px}
+.vb-chat-pending{display:flex;align-items:center;gap:8px;margin:0 0 7px;padding:7px 10px;border:1px solid rgba(108,76,241,.2);border-radius:9px;background:#f8f5ff;color:#4b2bb8;font-size:12px;font-weight:700;box-sizing:border-box;max-width:100%}
+.vb-chat-pending span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.vb-chat-pending button{flex:0 0 auto;border:0;background:transparent;color:#7a6d92;font-size:18px;line-height:1;cursor:pointer;padding:0 2px}
+.vb-chat-pending button:hover{color:#c81e41}
 </style>
 </body> </html>
