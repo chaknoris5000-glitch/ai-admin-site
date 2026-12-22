@@ -3957,6 +3957,7 @@ body,button,input,textarea,select,.vb-r8q,.vb-r8q *{font-family:'Inter',-apple-s
         <p>30% с подписки каждого клиента каждый месяц</p>
       </div>
       <form id="vb-partner-form" novalidate>
+        <button type="button" class="vb-partner-info-btn" id="vb-partner-info-btn">Подробнее о программе</button>
         <label class="vb-partner-field">Имя и фамилия
           <input id="vb-partner-name" name="name" type="text" autocomplete="name" placeholder="Например, Иван Иванов" required>
         </label>
@@ -3981,6 +3982,57 @@ body,button,input,textarea,select,.vb-r8q,.vb-r8q *{font-family:'Inter',-apple-s
         <p>Ваш код: <strong id="vb-partner-code"></strong></p>
         <a class="vb-partner-cabinet" id="vb-partner-cabinet" href="#" target="_blank" rel="noopener">Перейти в личный кабинет</a>
       </div>
+    </div>
+    <div class="vb-partner-info" id="vb-partner-info" hidden>
+      <button type="button" class="vb-partner-info__close" id="vb-partner-info-close">Закрыть</button>
+      <div class="vb-partner-info__head">
+        <span class="vb-partner-register__eyebrow">ПАРТНЁРКА</span>
+        <h2>30% с подписки каждый месяц</h2>
+        <p>Рекомендуйте AI-Администратора бизнесам. Получайте 30% с подписки клиента — ежемесячно, пока он пользуется сервисом. Не разовая выплата.</p>
+      </div>
+      <div class="vb-partner-info__stats">
+        <div><b>30%</b><span>с подписки</span></div>
+        <div><b>597 ₽</b><span>с 1 990 ₽</span></div>
+        <div><b>7 дней</b><span>на выплату</span></div>
+        <div><b>0 ₽</b><span>вложений</span></div>
+      </div>
+      <h3>Как это работает</h3>
+      <ol class="vb-partner-info__steps">
+        <li>Вы рекомендуете клиенту или знакомому</li>
+        <li>Сервис подключает бота за 1 день</li>
+        <li>Клиент платит подписку</li>
+        <li>Вам начисляют 30% каждый месяц</li>
+      </ol>
+      <h3>Сколько выходит</h3>
+      <div class="vb-partner-info__tariffs">
+        <div><b>Старт · 1 990 ₽</b><span>597 ₽/мес</span></div>
+        <div><b>Бизнес · 2 490 ₽</b><span>747 ₽/мес</span></div>
+        <div><b>Безлимит · 4 990 ₽</b><span>1 497 ₽/мес</span></div>
+        <div><b>За результат · 25 ₽</b><span>7,5 ₽ с заявки</span></div>
+      </div>
+      <p class="vb-partner-info__note">10 клиентов на «Старте» — около 6 000 ₽ в месяц.</p>
+      <h3>Кому предлагать услугу?</h3>
+      <div class="vb-partner-info__roles">
+        <div><b>📣 SMM-агентства</b><span>ведут соцсети бизнесам</span></div>
+        <div><b>💻 Веб-студии</b><span>делают сайты клиникам</span></div>
+        <div><b>🎨 Дизайнеры</b><span>оформляют карточки и сайты</span></div>
+        <div><b>🧾 Бухгалтеры</b><span>обслуживают десятки фирм</span></div>
+      </div>
+      <h3>Вопросы и ответы</h3>
+      <details><summary>Сколько можно заработать?</summary><p>30% с каждой оплаты клиента. С тарифа «Старт» — 597 ₽ в месяц, с «Бизнеса» — 747 ₽, с «Безлимита» — 1 497 ₽. Десять клиентов на «Старте» дают около 6 000 ₽ в месяц.</p></details>
+      <details><summary>Выплата разовая или каждый месяц?</summary><p>Каждый месяц. Пока клиент пользуется сервисом и оплачивает подписку, начисление повторяется. Это не разовая комиссия.</p></details>
+      <details><summary>Когда приходят первые деньги?</summary><p>Через месяц после оплаты клиента. Клиент оплатил 1 декабря — начисление формируется 1 января, выплата в течение 7 рабочих дней после закрытия месяца.</p></details>
+      <details><summary>Почему не сразу после оплаты?</summary><p>Месяц — срок, в который клиент может отказаться и вернуть деньги. Начисление делается за фактически отработанный период.</p></details>
+      <details><summary>Как считается процент при годовой оплате?</summary><p>Годовая сумма делится на 12 равных частей. Начисление приходит каждый месяц в течение года, а не одной суммой сразу.</p></details>
+      <details><summary>Что если клиент перестанет платить?</summary><p>Начисления прекращаются. Всё, что уже начислено и выплачено, остаётся у партнёра. Задолженностей не возникает.</p></details>
+      <details><summary>Нужен ли договор?</summary><p>Да, публичная оферта. Принимается при регистрации одним нажатием. Партнёром может стать самозанятый (НПД), ИП, ООО или физлицо (для физлиц удерживается НДФЛ 13%). Выплаты официальные: на карту или на счёт.</p></details>
+      <details><summary>Нужно ли разбираться в технике?</summary><p>Нет. Подключение, настройка и поддержка — на стороне сервиса. Партнёр приводит клиента и получает процент.</p></details>
+      <details><summary>Что именно делает сервис?</summary><p>Сервис подключает клиенту ИИ-бота, обучает его на услугах и ценах, ведёт заявки и записи. Партнёру не нужно участвовать в настройке или поддержке.</p></details>
+      <details><summary>Кому подходит партнёрство?</summary><p>SMM-специалистам, веб-студиям, дизайнерам, бухгалтерам, агентствам и всем, у кого есть контакты с бизнесом. Специальных знаний не требуется.</p></details>
+      <details><summary>Как привести клиента?</summary><p>После регистрации выдаётся код и ссылка. Клиент переходит по ссылке или называет код — он закрепляется за партнёром автоматически.</p></details>
+      <details><summary>Где смотреть начисления?</summary><p>В личном кабинете партнёра: клиенты, начисления по месяцам, выплаты, баланс. Доступ по коду или ссылке из регистрации.</p></details>
+      <details><summary>Можно ли стать партнёром без опыта?</summary><p>Да. Нужны только контакты с предпринимателями. Всё остальное — на стороне сервиса.</p></details>
+      <details><summary>Сколько клиентов можно привести?</summary><p>Без ограничений. Каждый клиент закрепляется за партнёром, начисления суммируются.</p></details>
     </div>
   </div>
 </div>
@@ -4053,6 +4105,9 @@ body.vb-santa-modal-open{overflow:hidden}
   var partnerCodeSubmit = document.getElementById('vb-partner-code-submit');
   var partnerSuccess = document.getElementById('vb-partner-success');
   var partnerHead = document.getElementById('vb-partner-head');
+  var partnerInfo = document.getElementById('vb-partner-info');
+  var partnerInfoBtn = document.getElementById('vb-partner-info-btn');
+  var partnerInfoClose = document.getElementById('vb-partner-info-close');
   var partnerCode = document.getElementById('vb-partner-code');
   var partnerCabinet = document.getElementById('vb-partner-cabinet');
   var santaData = {
@@ -4067,6 +4122,19 @@ body.vb-santa-modal-open{overflow:hidden}
 
   function hideAll() {
     promos.forEach(function(el){ el.classList.remove('is-visible'); el.setAttribute('aria-hidden','true'); });
+  }
+  function openPartnerInfo() {
+    if (!partnerInfo || !partnerView) return;
+    partnerView.hidden = true;
+    partnerInfo.hidden = false;
+    partnerInfo.scrollTop = 0;
+    if (partnerInfoClose) partnerInfoClose.focus();
+  }
+  function closePartnerInfo() {
+    if (!partnerInfo || !partnerView) return;
+    partnerInfo.hidden = true;
+    partnerView.hidden = false;
+    if (partnerInfoBtn) partnerInfoBtn.focus();
   }
   function showPromo(el) {
     hideAll();
@@ -4095,6 +4163,7 @@ body.vb-santa-modal-open{overflow:hidden}
     if (partnerError) partnerError.textContent = '';
     if (partnerSuccess) partnerSuccess.hidden = true;
     if (partnerHead) partnerHead.hidden = false;
+    if (partnerInfo) partnerInfo.hidden = true;
     if (partnerTelegram) partnerTelegram.hidden = false;
     if (partnerCodeToggle) partnerCodeToggle.hidden = false;
     if (partnerCodeBox) partnerCodeBox.hidden = true;
@@ -4115,6 +4184,7 @@ body.vb-santa-modal-open{overflow:hidden}
     modal.setAttribute('aria-labelledby','vb-santa-modal-text');
     if (scene) scene.hidden = false;
     if (partnerView) partnerView.hidden = true;
+    if (partnerInfo) partnerInfo.hidden = true;
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden','false');
     document.body.classList.add('vb-santa-modal-open');
@@ -4131,6 +4201,7 @@ body.vb-santa-modal-open{overflow:hidden}
     modal.setAttribute('aria-labelledby','vb-partner-title');
     if (scene) scene.hidden = true;
     if (partnerView) partnerView.hidden = false;
+    if (partnerInfo) partnerInfo.hidden = true;
     document.body.classList.add('vb-santa-modal-open');
     if (partnerName) setTimeout(function(){ partnerName.focus(); }, 60);
   }
@@ -4141,6 +4212,7 @@ body.vb-santa-modal-open{overflow:hidden}
     document.body.classList.remove('vb-santa-modal-open');
     if (scene) scene.hidden = false;
     if (partnerView) partnerView.hidden = true;
+    if (partnerInfo) partnerInfo.hidden = true;
     resetPartnerForm();
     if (lastOpener) lastOpener.focus();
     lastOpener = null;
@@ -4166,6 +4238,8 @@ body.vb-santa-modal-open{overflow:hidden}
     if (currentKind === 'partner') { e.preventDefault(); openPartnerRegistration(lastOpener); return; }
     setTimeout(closeModal, 80);
   });
+  if (partnerInfoBtn) partnerInfoBtn.addEventListener('click', openPartnerInfo);
+  if (partnerInfoClose) partnerInfoClose.addEventListener('click', closePartnerInfo);
   if (partnerForm) {
     partnerForm.addEventListener('submit', async function(e){
       e.preventDefault();
@@ -4343,5 +4417,37 @@ body.vb-santa-modal-open{overflow:hidden}
 .vb-partner-cabinet{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;padding:14px 16px;border-radius:12px;background:linear-gradient(110deg,#fff7cc 0%,#fbbf24 34%,#fb7185 68%,#c084fc 100%);color:#241000;text-decoration:none;font-size:15px;font-weight:900;box-shadow:0 10px 26px rgba(251,191,36,.35),0 0 28px rgba(192,132,252,.22)}
 .vb-partner-cabinet:hover{transform:translateY(-1px)}
 @media (max-width:600px){.vb-santa-modal.is-partner .vb-santa-modal__dialog{height:min(92vh,600px)}.vb-partner-register{padding:8px 2px 2px}.vb-partner-register h2{font-size:23px}.vb-partner-success h2{font-size:22px}}
+</style>
+<style id="partner-info-css">
+.vb-partner-info-btn{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;margin:0 0 13px;padding:11px 12px;border:1px solid rgba(108,76,241,.25);border-radius:11px;background:rgba(108,76,241,.06);color:#4b2bb8;font:800 13px/1 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.vb-partner-info-btn:hover{background:rgba(108,76,241,.11);border-color:rgba(108,76,241,.45)}
+.vb-partner-info{width:100%;max-height:100%;overflow-y:auto;overflow-x:hidden;padding:6px 6px 6px;box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#1b1040;scrollbar-width:thin}
+.vb-partner-info::-webkit-scrollbar{width:5px}.vb-partner-info::-webkit-scrollbar-thumb{background:rgba(108,76,241,.28);border-radius:9px}
+.vb-partner-info__close:focus-visible{outline:2px solid rgba(108,76,241,.4);outline-offset:3px;border-radius:3px}
+.vb-partner-info__close{display:inline-block;margin:0 0 6px;padding:0;border:0;background:none;outline:none;color:#7a6d92;font:600 11.5px/1.2 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vb-partner-info__head{text-align:center;margin:0 0 15px}
+.vb-partner-info__head h2{margin:10px 0 7px;font-size:23px;line-height:1.08;letter-spacing:-.03em;font-weight:900;color:#1b1040}
+.vb-partner-info__head p{margin:0;font-size:12.5px;line-height:1.4;color:#63577b}
+.vb-partner-info__stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 17px}
+.vb-partner-info__stats>div{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:7px 4px;border-radius:11px;background:linear-gradient(145deg,#f2edff,#fff7e6);border:1px solid rgba(108,76,241,.1);text-align:center}
+.vb-partner-info__stats b{font-size:16px;line-height:1;font-weight:900;color:#4b2bb8}
+.vb-partner-info__stats span{margin-top:4px;font-size:9.5px;line-height:1.1;color:#6f6288}
+.vb-partner-info h3{margin:18px 0 9px;font-size:15px;line-height:1.2;font-weight:900;letter-spacing:-.01em;color:#1b1040}
+.vb-partner-info__steps{margin:0;padding-left:19px;color:#4d4166;font-size:12.5px;line-height:1.5}
+.vb-partner-info__steps li{margin:0 0 5px;padding-left:2px}
+.vb-partner-info__steps li::marker{color:#6c4cf1;font-weight:800}
+.vb-partner-info__tariffs,.vb-partner-info__roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.vb-partner-info__tariffs>div,.vb-partner-info__roles>div{display:flex;flex-direction:column;gap:3px;padding:9px 10px;border-radius:10px;background:#fff;border:1px solid #e5ddf2}
+.vb-partner-info__tariffs b,.vb-partner-info__roles b{font-size:11.5px;line-height:1.25;color:#2c1d4e}
+.vb-partner-info__tariffs span,.vb-partner-info__roles span{font-size:11px;line-height:1.25;color:#6f6288}
+.vb-partner-info__tariffs span{color:#4b2bb8;font-weight:800}
+.vb-partner-info__note{margin:8px 0 0;padding:9px 11px;border-radius:10px;background:#fff7e6;border:1px solid rgba(251,191,36,.35);font-size:11.5px;line-height:1.3;color:#6b4a00;font-weight:700}
+.vb-partner-info details{margin:0 0 6px;padding:0 9px;border:1px solid #e5ddf2;border-radius:10px;background:#fff}
+.vb-partner-info details summary{padding:9px 0;font-size:11.5px;line-height:1.3;font-weight:800;color:#2c1d4e;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vb-partner-info details summary::-webkit-details-marker{display:none}
+.vb-partner-info details summary::after{content:'+';flex:0 0 auto;color:#6c4cf1;font-weight:900;font-size:15px;line-height:1}
+.vb-partner-info details[open] summary::after{content:'−'}
+.vb-partner-info details p{margin:0 0 10px;font-size:11.5px;line-height:1.45;color:#63577b}
+@media (max-width:600px){.vb-partner-info__stats{grid-template-columns:repeat(2,minmax(0,1fr))}.vb-partner-info__head h2{font-size:21px}.vb-partner-info__tariffs,.vb-partner-info__roles{gap:6px}}
 </style>
 </body> </html>
