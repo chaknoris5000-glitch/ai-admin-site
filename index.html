@@ -3367,7 +3367,7 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
   <button id="chatAttach" type="button" class="vb-chat-attach" aria-label="Прикрепить файл" title="Прикрепить файл"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a5 5 0 0 1-7.07-7.07l9.19-9.19a3.5 3.5 0 0 1 4.95 4.95l-9.19 9.19a2 2 0 0 1-2.83-2.83l8.49-8.49"></path></svg></button>
   <input id="chatFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.pdf,.docx,.xlsx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/plain" style="display:none">
   <button id="chatMic" type="button" class="vb-chat-mic" aria-label="Голосовое сообщение" title="Голосовое сообщение"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line><line x1="8" y1="22" x2="16" y2="22"></line></svg></button>
-  <button id="chatSend" type="button" class="vb-chat-arrow" aria-label="Отправить" title="Отправить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></button>
+  <button id="chatSend" type="button" class="vb-chat-arrow" style="display:none" aria-label="Отправить" title="Отправить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></button>
 </div> <a id="tgBtn" href="https://t.me/vadim602_bot?start=site" target="_blank" style="display:block;width:100%;padding:11px;margin-top:8px;background:#229ED9;color:#fff;border:none;border-radius:10px;cursor:pointer;font-size:14px;text-align:center;text-decoration:none;box-sizing:border-box;font-weight:bold;"><svg class="vb-ai-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2" /></svg> Продолжить в Telegram</a> <div id="chatStatus" style="font-size:12px;margin-top:6px;color:#777;text-align:center;"></div> </div> </div> <style>
 @keyframes pulse {
   0% { box-shadow: 0 4px 20px rgba(108,76,241,0.5), 0 0 0 0 rgba(108,76,241,0.7); }
@@ -3409,7 +3409,7 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
   var chatPendingName = document.getElementById('chatPendingName');
   var chatPendingRemove = document.getElementById('chatPendingRemove');
   var pendingFile = null;
-  var recording = false, recorder = null, recordChunks = [], recordTimer = null;
+  var recording = false, voiceHeld = false, recorder = null, recordChunks = [], recordTimer = null;
   var engaged = false;
   try { engaged = sessionStorage.getItem('holidayChatEngaged') === '1'; } catch(e) {}
   function markEngaged(){ engaged = true; try { sessionStorage.setItem('holidayChatEngaged', '1'); } catch(e) {} }
@@ -3544,6 +3544,7 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
     markEngaged();
     addUserMessage(text);
     input.value = '';
+    updateComposer();
     status.textContent = 'Печатает...';
     fetch(SERVER_URL, {
       method: 'POST',
@@ -3568,6 +3569,11 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
   }
 
   function setStatus(text) { if (status) status.textContent = text || ''; }
+  function updateComposer() {
+    var has = !!(input.value.trim() || pendingFile);
+    if (sendBtn) sendBtn.style.display = has ? 'flex' : 'none';
+    if (chatMic) { chatMic.style.display = has ? 'none' : 'flex'; chatMic.style.right = '7px'; }
+  }
   function fileKind(file) {
     var name = String((file && file.name) || '').toLowerCase();
     var type = String((file && file.type) || '').toLowerCase();
@@ -3617,6 +3623,7 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
     if (chatPending) chatPending.style.display = 'none';
     if (chatPendingName) chatPendingName.textContent = '';
     if (chatFileInput) chatFileInput.value = '';
+    updateComposer();
   }
   function setPendingFile(file) {
     var kind = fileKind(file);
@@ -3626,6 +3633,7 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
     if (chatPendingName) chatPendingName.textContent = file.name || 'файл';
     if (chatPending) chatPending.style.display = 'flex';
     setStatus('Файл прикреплён. Напишите вопрос или нажмите «Отправить».');
+    updateComposer();
     try { input.focus(); } catch (e) {}
   }
   function cleanReply(raw) {
@@ -3638,6 +3646,7 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
     addUserMessage('📎 ' + (file.name || 'файл') + (caption ? '\n' + caption : ''));
     clearPending();
     input.value = '';
+    updateComposer();
     setStatus(kind === 'image' ? 'Смотрю изображение...' : 'Читаю документ...');
     prepareFile(file).then(function(dataUrl) {
       return fetch('/tilda/message-media', {
@@ -3663,6 +3672,7 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
       return;
     }
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+      if (!voiceHeld) { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} setStatus('Доступ к микрофону разрешён. Нажмите и удерживайте микрофон, чтобы записать сообщение.'); return; }
       var types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'];
       var mime = '';
       for (var i = 0; i < types.length; i++) {
@@ -3722,11 +3732,25 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
     chatPendingRemove.addEventListener('click', function() { clearPending(); setStatus(''); });
   }
   if (chatMic) {
-    chatMic.addEventListener('click', function() {
-      if (recording) { try { if (recorder) recorder.stop(); } catch (e) {} }
-      else startVoice();
+    chatMic.addEventListener('pointerdown', function(e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
+      try { chatMic.setPointerCapture(e.pointerId); } catch (x) {}
+      voiceHeld = true;
+      startVoice();
     });
+    chatMic.addEventListener('pointerup', function() {
+      voiceHeld = false;
+      if (recording && recorder) { try { recorder.stop(); } catch (e) {} }
+    });
+    chatMic.addEventListener('pointercancel', function() {
+      voiceHeld = false;
+      if (recording && recorder) { try { recorder.stop(); } catch (e) {} }
+    });
+    chatMic.addEventListener('contextmenu', function(e) { e.preventDefault(); });
   }
+  updateComposer();
+  input.addEventListener('input', updateComposer);
   sendBtn.addEventListener('click', sendMessage);
   input.addEventListener('keydown', function(e) {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -4043,7 +4067,7 @@ body,button,input,textarea,select,.vb-r8q,.vb-r8q *{font-family:'Inter',-apple-s
 <style id="mainbot-compose">
 .vb-chat-compose{position:relative;margin-top:8px;width:100%}
 .vb-chat-compose textarea{padding-right:88px!important;height:48px!important;background:#fff!important;border-color:#dfe3f2!important;border-radius:12px!important;font-size:14px!important;line-height:1.35!important}
-.vb-chat-mic,.vb-chat-arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:2;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.vb-chat-mic,.vb-chat-arrow{touch-action:none;user-select:none;-webkit-user-select:none;position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:2;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
 .vb-chat-arrow{right:7px;background:linear-gradient(135deg,#6c4cf1,#c04cf0)!important;color:#fff!important;box-shadow:0 5px 14px rgba(108,76,241,.35)}
 .vb-chat-arrow:hover{transform:translateY(-50%) scale(1.06);box-shadow:0 8px 18px rgba(108,76,241,.45)}
 .vb-chat-mic{right:46px;background:#f1edff!important;color:#6c4cf1!important;box-shadow:0 4px 12px rgba(108,76,241,.14)}
