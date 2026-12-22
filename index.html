@@ -3912,15 +3912,49 @@ body,button,input,textarea,select,.vb-r8q,.vb-r8q *{font-family:'Inter',-apple-s
 
 <style id="mainbot-ai-status">.vb-r8q-ai-status{width:22px;height:22px;vertical-align:-4px;margin-left:4px;display:inline-block;filter:drop-shadow(0 0 7px rgba(196,181,253,.8))}</style>
 
-<a id="vb-santa-promo" class="vb-santa-promo" href="https://t.me/vadim602_bot" target="_blank" rel="noopener" aria-label="Забрать новогодний подарок — открыть Telegram-бот AI-Администратор" aria-hidden="true">
+<a id="vb-santa-promo" class="vb-santa-promo" href="https://t.me/vadim602_bot?start=gift7" target="_blank" rel="noopener" data-santa="gift" aria-label="Забрать новогодний подарок — открыть Telegram-бот AI-Администратор" aria-hidden="true">
   <span class="vb-santa-promo__character">
     <img src="assets/ai-santa.svg" alt="">
     <img class="vb-santa-promo__hand" src="assets/santa-wave-hand.svg" alt="" aria-hidden="true">
   </span>
   <span class="vb-santa-promo__bubble">Ну что, заберёшь подарочек?</span>
 </a>
+<a id="vb-santa-promo-partner" class="vb-santa-promo vb-santa-promo--partner" href="https://t.me/vadim602_bot?start=partner30" target="_blank" rel="noopener" data-santa="partner" aria-label="Открыть партнёрский подарок — 30% дохода с каждого клиента" aria-hidden="true">
+  <span class="vb-santa-promo__character">
+    <img src="assets/ai-santa.svg" alt="">
+    <img class="vb-santa-promo__hand" src="assets/santa-wave-hand.svg" alt="" aria-hidden="true">
+  </span>
+  <span class="vb-santa-promo__bubble">А хочешь чудо покажу?</span>
+</a>
+
+<div id="vb-santa-modal" class="vb-santa-modal" aria-hidden="true">
+  <div class="vb-santa-modal__backdrop" data-santa-close></div>
+  <div class="vb-santa-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="vb-santa-modal-text">
+    <button type="button" class="vb-santa-modal__close" data-santa-close aria-label="Закрыть подарок">×</button>
+    <div class="vb-santa-scene">
+      <div class="vb-santa-booklet">
+        <span class="vb-santa-booklet__eyebrow" id="vb-santa-modal-eyebrow">ПОДАРОК</span>
+        <div class="vb-santa-booklet__text" id="vb-santa-modal-text">А вот и подарок! Всё бесплатно на 7 дней!</div>
+        <a id="vb-santa-modal-cta" class="vb-santa-booklet__cta" href="https://t.me/vadim602_bot?start=gift7" target="_blank" rel="noopener">
+          <span id="vb-santa-modal-cta-text">Забрать подарок</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M5 12h14M13 5l7 7-7 7"></path> </svg>
+        </a>
+      </div>
+      <div class="vb-santa-box" aria-hidden="true">
+        <div class="vb-santa-box__lid"><span class="vb-santa-box__lid-ribbon"></span></div>
+        <div class="vb-santa-box__body">
+          <span class="vb-santa-box__ribbon vb-santa-box__ribbon--v"></span>
+          <span class="vb-santa-box__ribbon vb-santa-box__ribbon--h"></span>
+          <span class="vb-santa-box__seal">AI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <style id="mainbot-santa-promo">
-.vb-santa-promo{position:fixed;left:0;bottom:92px;z-index:99990;display:flex;align-items:flex-end;gap:10px;max-width:min(360px,calc(100vw - 20px));text-decoration:none;color:inherit;transform:translateX(-115%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .35s ease,visibility .65s;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
+.vb-santa-promo{position:fixed;left:0;bottom:92px;z-index:99990;display:flex;align-items:flex-end;gap:10px;max-width:min(360px,calc(100vw - 20px));text-decoration:none;color:inherit;transform:translateX(-115%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .35s ease,visibility .65s;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;border:0;background:none;padding:0;cursor:pointer;text-align:left}
+.vb-santa-promo--partner{bottom:calc(92px + 25vh)}
 .vb-santa-promo.is-visible{transform:translateX(0);opacity:1;visibility:visible;pointer-events:auto}
 .vb-santa-promo__character{position:relative;width:84px;height:84px;flex:0 0 84px}
 .vb-santa-promo__character>img:first-child{display:block;width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(33,15,75,.35))}
@@ -3929,21 +3963,116 @@ body,button,input,textarea,select,.vb-r8q,.vb-r8q *{font-family:'Inter',-apple-s
 .vb-santa-promo__bubble{position:relative;display:inline-block;background:#fff;color:#3a1a64;border:1px solid rgba(108,76,241,.12);border-radius:14px 14px 14px 4px;padding:10px 14px;margin-bottom:26px;font-size:14px;line-height:1.3;font-weight:600;box-shadow:0 14px 30px rgba(36,16,80,.22);max-width:210px}
 .vb-santa-promo__bubble::after{content:"";position:absolute;left:-6px;bottom:8px;width:12px;height:12px;background:#fff;border-left:1px solid rgba(108,76,241,.12);border-bottom:1px solid rgba(108,76,241,.12);transform:rotate(45deg);border-radius:0 0 0 2px}
 @keyframes vbSantaWave{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(16deg)}}
-@media (max-width:600px){.vb-santa-promo{bottom:82px;gap:6px}.vb-santa-promo__character{width:68px;height:68px;flex-basis:68px}.vb-santa-promo__character>img:first-child{width:68px;height:68px}.vb-santa-promo__hand{right:-15px;bottom:-6px;width:35px;height:39px}.vb-santa-promo__bubble{font-size:12.5px;padding:9px 11px;max-width:170px;margin-bottom:22px}}
+@media (max-width:600px){.vb-santa-promo{bottom:82px;gap:6px}.vb-santa-promo--partner{bottom:calc(82px + 25vh)}.vb-santa-promo__character{width:68px;height:68px;flex-basis:68px}.vb-santa-promo__character>img:first-child{width:68px;height:68px}.vb-santa-promo__hand{right:-15px;bottom:-6px;width:35px;height:39px}.vb-santa-promo__bubble{font-size:12.5px;padding:9px 11px;max-width:170px;margin-bottom:22px}}
 @media (prefers-reduced-motion:reduce){.vb-santa-promo{transition:none}.vb-santa-promo__hand{animation:none}}
+
+.vb-santa-modal{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(12,7,35,.74);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s ease;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
+.vb-santa-modal.is-open{opacity:1;visibility:visible;pointer-events:auto}
+body.vb-santa-modal-open{overflow:hidden}
+.vb-santa-modal__backdrop{position:absolute;inset:0}
+.vb-santa-modal__dialog{position:relative;z-index:1;width:min(92vw,420px);height:min(88vh,560px);min-height:480px;background:linear-gradient(165deg,#fffaf2 0%,#f7efff 100%);border:1px solid rgba(255,255,255,.8);border-radius:28px;box-shadow:0 34px 90px rgba(17,7,50,.5),0 0 0 1px rgba(108,76,241,.16);padding:18px;display:flex;align-items:center;justify-content:center;overflow:hidden;transform:translateY(18px) scale(.94);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.vb-santa-modal.is-open .vb-santa-modal__dialog{transform:translateY(0) scale(1)}
+.vb-santa-modal__close{position:absolute;top:12px;right:14px;z-index:8;width:38px;height:38px;border-radius:50%;border:1px solid rgba(58,26,100,.14);background:rgba(255,255,255,.9);color:#3a1a64;font-size:25px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(33,15,75,.15);transition:transform .2s ease,background .2s ease}
+.vb-santa-modal__close:hover{transform:scale(1.06);background:#fff}
+.vb-santa-scene{position:relative;width:100%;height:100%;min-height:440px}
+.vb-santa-booklet{position:absolute;left:50%;top:0;z-index:2;width:min(100%,305px);background:#fffdf6;border:1px solid #e8c984;border-radius:18px;padding:28px 22px 22px;text-align:center;box-shadow:0 24px 60px rgba(54,28,8,.24),inset 0 0 0 5px rgba(251,191,36,.09);transform:translate(-50%,125px) scale(.72);opacity:0;pointer-events:none;transition:transform .85s cubic-bezier(.16,.9,.3,1.06),opacity .35s ease}
+.vb-santa-modal.is-open .vb-santa-booklet{transform:translate(-50%,-8px) scale(1);opacity:1;pointer-events:auto;transition-delay:.28s;z-index:6}
+.vb-santa-booklet__eyebrow{display:inline-flex;align-items:center;justify-content:center;margin:0 auto 12px;padding:6px 12px;border-radius:999px;background:rgba(108,76,241,.1);border:1px solid rgba(108,76,241,.18);color:#6c4cf1;font-size:11px;line-height:1;font-weight:800;letter-spacing:.14em}
+.vb-santa-booklet__text{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-weight:800;font-size:clamp(21px,4vw,27px);line-height:1.16;letter-spacing:-.02em;color:#2b1854;margin:0 0 20px;text-wrap:balance}
+.vb-santa-booklet__cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 18px;border-radius:13px;background:linear-gradient(135deg,#7c5cff 0%,#4b2bb8 100%);color:#fff;text-decoration:none;font-weight:800;font-size:15px;line-height:1;box-shadow:0 14px 28px rgba(108,76,241,.35);transition:transform .2s ease,box-shadow .2s ease}
+.vb-santa-booklet__cta:hover{transform:translateY(-2px);box-shadow:0 18px 34px rgba(108,76,241,.45)}
+.vb-santa-booklet__cta svg{width:17px;height:17px;flex-shrink:0}
+.vb-santa-box{position:absolute;left:50%;bottom:0;width:250px;height:230px;transform:translateX(-50%);z-index:3}
+.vb-santa-box__body{position:absolute;left:0;bottom:0;width:250px;height:165px;border-radius:16px 16px 20px 20px;background:linear-gradient(135deg,#f42f55 0%,#b51035 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -18px 30px rgba(80,0,20,.25),0 24px 44px rgba(100,8,35,.36);overflow:hidden;z-index:3}
+.vb-santa-box__body::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 62%,rgba(255,255,255,.08) 100%);pointer-events:none}
+.vb-santa-box__ribbon{position:absolute;background:linear-gradient(90deg,#f7d37a 0%,#fbbf24 50%,#f7d37a 100%);box-shadow:0 0 10px rgba(251,191,36,.38)}
+.vb-santa-box__ribbon--v{left:50%;top:0;bottom:0;width:32px;margin-left:-16px;background:linear-gradient(90deg,#f7d37a,#fbbf24,#f7d37a)}
+.vb-santa-box__ribbon--h{left:0;right:0;top:52%;height:26px;margin-top:-13px}
+.vb-santa-box__seal{position:absolute;left:50%;top:50%;z-index:2;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7cc,#fbbf24 55%,#d97706 100%);border:2px solid rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;color:#6b2d00;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;font-weight:900;letter-spacing:.02em;box-shadow:0 8px 18px rgba(65,25,0,.28),inset 0 1px 0 rgba(255,255,255,.7)}
+.vb-santa-box__lid{position:absolute;left:-12px;bottom:158px;width:274px;height:46px;border-radius:13px;background:linear-gradient(135deg,#ff4d6d 0%,#c81e41 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.28),0 12px 22px rgba(80,0,20,.25);z-index:4;transform-origin:8% 100%;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.vb-santa-modal.is-open .vb-santa-box__lid{transform:translate(-12px,-62px) rotate(-31deg)}
+.vb-santa-box__lid-ribbon{position:absolute;left:50%;top:0;bottom:0;width:34px;margin-left:-17px;background:linear-gradient(90deg,#f7d37a,#fbbf24,#f7d37a);box-shadow:0 0 10px rgba(251,191,36,.38)}
+@media (max-width:600px){.vb-santa-modal{padding:12px}.vb-santa-modal__dialog{width:min(94vw,390px);height:min(90vh,520px);min-height:430px;padding:12px;border-radius:22px}.vb-santa-scene{min-height:400px}.vb-santa-box{width:220px;height:205px}.vb-santa-box__body{width:220px;height:145px}.vb-santa-box__lid{left:-10px;bottom:139px;width:240px;height:42px}.vb-santa-modal.is-open .vb-santa-box__lid{transform:translate(-10px,-55px) rotate(-31deg)}.vb-santa-booklet{padding:24px 18px 18px}.vb-santa-booklet__text{font-size:21px}.vb-santa-box__seal{width:44px;height:44px;margin:-22px 0 0 -22px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.vb-santa-modal,.vb-santa-modal__dialog,.vb-santa-booklet,.vb-santa-box__lid{transition:none}}
 </style>
 <script>
 (function(){
-  var promo=document.getElementById('vb-santa-promo');
-  if(!promo) return;
-  var hideTimer;
-  function hide(){ promo.classList.remove('is-visible'); promo.setAttribute('aria-hidden','true'); }
-  function show(){ promo.classList.add('is-visible'); promo.setAttribute('aria-hidden','false'); clearTimeout(hideTimer); hideTimer=setTimeout(hide,8000); }
-  promo.addEventListener('click',function(){ clearTimeout(hideTimer); hideTimer=setTimeout(hide,160); });
-  setInterval(show,30000);
+  var promos = Array.prototype.slice.call(document.querySelectorAll('.vb-santa-promo'));
+  var modal = document.getElementById('vb-santa-modal');
+  if (!promos.length || !modal) return;
+  var modalText = document.getElementById('vb-santa-modal-text');
+  var modalEyebrow = document.getElementById('vb-santa-modal-eyebrow');
+  var modalCta = document.getElementById('vb-santa-modal-cta');
+  var modalCtaText = document.getElementById('vb-santa-modal-cta-text');
+  var closeBtn = modal.querySelector('.vb-santa-modal__close');
+  var santaData = {
+    gift: { eyebrow: 'ПОДАРОК', text: 'А вот и подарок! Всё бесплатно на 7 дней!', cta: 'Забрать подарок', href: 'https://t.me/vadim602_bot?start=gift7' },
+    partner: { eyebrow: 'ПАРТНЁРАМ', text: 'Дарю тебе 30% дохода с каждого клиента', cta: 'Забрать 30%', href: 'https://t.me/vadim602_bot?start=partner30' }
+  };
+  var activeIndex = 0;
+  var hideTimer = null;
+  var cycleTimer = null;
+  var lastOpener = null;
+
+  function hideAll() {
+    promos.forEach(function(el){ el.classList.remove('is-visible'); el.setAttribute('aria-hidden','true'); });
+  }
+  function showPromo(el) {
+    hideAll();
+    el.classList.add('is-visible');
+    el.setAttribute('aria-hidden','false');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(hideAll, 8000);
+  }
+  function cycle() {
+    showPromo(promos[activeIndex % promos.length]);
+    activeIndex++;
+  }
+  function startCycle() {
+    if (cycleTimer) return;
+    cycleTimer = setInterval(cycle, 10000);
+  }
+  function stopCycle() {
+    clearInterval(cycleTimer);
+    cycleTimer = null;
+    clearTimeout(hideTimer);
+  }
+  function openModal(kind, opener) {
+    var data = santaData[kind] || santaData.gift;
+    lastOpener = opener || null;
+    hideAll();
+    stopCycle();
+    modalText.textContent = data.text;
+    modalEyebrow.textContent = data.eyebrow;
+    if (modalCtaText) modalCtaText.textContent = data.cta;
+    modalCta.setAttribute('href', data.href);
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.classList.add('vb-santa-modal-open');
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeModal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.classList.remove('vb-santa-modal-open');
+    if (lastOpener) lastOpener.focus();
+    lastOpener = null;
+    setTimeout(cycle, 1200);
+    startCycle();
+  }
+  promos.forEach(function(el){
+    el.addEventListener('click', function(e){
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+      e.preventDefault();
+      openModal(el.getAttribute('data-santa') || 'gift', el);
+    });
+  });
+  modal.querySelectorAll('[data-santa-close]').forEach(function(el){ el.addEventListener('click', closeModal); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
+  modalCta.addEventListener('click', function(){ setTimeout(closeModal, 80); });
+  setTimeout(function(){ cycle(); startCycle(); }, 1500);
 })();
 </script>
-
 <style id="mainbot-hero-list-size">
 #vb-r8q-hero .vb-r8q-hero__list > li{font-size:20px!important;line-height:1.38!important}
 @media (max-width:600px){#vb-r8q-hero .vb-r8q-hero__list > li{font-size:16.5px!important;line-height:1.34!important}}
