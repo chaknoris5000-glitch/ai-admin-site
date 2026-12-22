@@ -4120,4 +4120,34 @@ body.vb-santa-modal-open{overflow:hidden}
 })();
 </script>
 
+<style id="hero-cta-pulse">
+.vb-r8q-hero__btn-partner{
+  background: linear-gradient(110deg,#fff7cc 0%,#fbbf24 34%,#fb7185 68%,#c084fc 100%) !important;
+  color: #241000 !important;
+  border-color: rgba(255,255,255,.65) !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.35), 0 12px 32px rgba(251,191,36,.5), 0 0 44px rgba(192,132,252,.34) !important;
+}
+.vb-r8q-hero__btn-partner:hover{
+  background: linear-gradient(110deg,#fff7cc 0%,#fbbf24 34%,#fb7185 68%,#c084fc 100%) !important;
+  color: #241000 !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.55), 0 16px 40px rgba(251,191,36,.62), 0 0 55px rgba(192,132,252,.45) !important;
+}
+.vb-r8q-hero__btn-primary,
+.vb-r8q-hero__btn-secondary,
+.vb-r8q-hero__btn-partner{
+  animation: vbHeroCtaPulse 2.4s ease-in-out infinite;
+}
+.vb-r8q-hero__btn-secondary{animation-delay:.25s}
+.vb-r8q-hero__btn-partner{animation-delay:.5s}
+@keyframes vbHeroCtaPulse{
+  0%,100%{filter:drop-shadow(0 0 0 rgba(196,181,253,0))}
+  50%{filter:drop-shadow(0 0 12px rgba(251,191,36,.72)) drop-shadow(0 0 26px rgba(192,132,252,.42))}
+}
+@media (max-width:600px){
+  .vb-r8q-hero__btn-primary,.vb-r8q-hero__btn-secondary,.vb-r8q-hero__btn-partner{animation-duration:2.8s}
+}
+@media (prefers-reduced-motion:reduce){
+  .vb-r8q-hero__btn-primary,.vb-r8q-hero__btn-secondary,.vb-r8q-hero__btn-partner{animation:none!important}
+}
+</style>
 </body> </html>
