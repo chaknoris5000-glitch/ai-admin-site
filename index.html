@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded',t_setvisRecs);}})();</script><!-- Y
    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
 
-   ym(113658684, "init", {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+   ym(113658684, "init", {webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/113658684" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
@@ -3365,7 +3365,7 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
 <div class="vb-chat-compose">
   <div id="chatRecording" class="vb-chat-recording" style="display:none"><span class="vb-chat-recording__dot"></span><span id="chatRecordingLabel">Идёт запись</span><span id="chatRecordingTime">0:00</span><span class="vb-chat-recording__wave"><i></i><i></i><i></i><i></i><i></i></span></div>
 
-  <div id="chatAttachMenu" class="vb-chat-attach-menu" style="display:none"><button id="chatMenuGallery" type="button">🖼 Галерея</button><button id="chatMenuDoc" type="button">📄 Документ</button></div>
+  <div id="chatAttachMenu" class="vb-chat-attach-menu" style="display:none"><button id="chatMenuGallery" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="8.5" cy="9.5" r="1.5"></circle><path d="M21 15l-5-5L5 20"></path></svg><span>Галерея</span></button><button id="chatMenuDoc" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h6"></path></svg><span>Документ</span></button></div>
   <textarea id="chatInput" placeholder="Сообщение, фото, документ" style="width:100%;height:48px;box-sizing:border-box;padding:10px 88px 10px 12px;border:1px solid #e0e0e0;border-radius:10px;resize:none;font-family:inherit;font-size:14px;outline:none;background:#fff;"></textarea>
   <button id="chatAttach" type="button" class="vb-chat-attach" aria-label="Прикрепить файл" title="Прикрепить файл"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a5 5 0 0 1-7.07-7.07l9.19-9.19a3.5 3.5 0 0 1 4.95 4.95l-9.19 9.19a2 2 0 0 1-2.83-2.83l8.49-8.49"></path></svg></button>
   <button id="chatCamera" type="button" class="vb-chat-camera" aria-label="Сделать фото" title="Сделать фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg></button>
@@ -5015,5 +5015,11 @@ body.vb-santa-modal-open{overflow:hidden}
 .vb-chat-compose textarea#chatInput{height:52px!important;padding:16px 48px 16px 84px!important;line-height:20px!important;font-size:13.5px!important}
 .vb-chat-recording{bottom:58px;font-size:12px}
 .vb-chat-pending{font-size:13px}
+</style>
+<style id="mainbot-widget-icons">
+.vb-chat-attach svg,.vb-chat-camera svg{width:22px!important;height:22px!important}
+#chatMic svg{width:21px!important;height:21px!important}
+.vb-chat-attach-menu svg{width:18px;height:18px;flex:0 0 auto}
+.vb-chat-attach-menu button{align-items:center}
 </style>
 </body> </html>
