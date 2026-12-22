@@ -3363,7 +3363,7 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
         <span id="chatOnlineText">Онлайн</span>
       </div> </div> <div id="chatClose" style="cursor:pointer;font-size:22px;line-height:1;padding:0 4px;">×</div> </div> <div style="padding:14px;background:#f7f9f8;box-sizing:border-box;"> <div id="chatMessages" style="height:240px;overflow-y:auto;margin-bottom:10px;font-size:14px;padding:4px;"> <div style="display:flex;gap:8px;margin-bottom:10px;align-items:flex-start;"> <div style="width:28px;height:28px;border-radius:50%;background:#6c4cf1;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;"><img class="vb-ai-mini" src="assets/ai-santa.svg" alt=""></div> <div style="background:#fff;color:#222;padding:8px 12px;border-radius:12px;border-top-left-radius:4px;max-width:80%;box-shadow:0 1px 3px rgba(0,0,0,0.05);">Привет, хочешь подарочек на новый год?😊🎁</div> </div> </div> <div id="chatPending" class="vb-chat-pending" style="display:none"><span id="chatPendingName"></span><button id="chatPendingRemove" type="button" aria-label="Убрать файл">×</button></div>
 <div class="vb-chat-compose">
-  <div id="chatRecording" class="vb-chat-recording" style="display:none"><span class="vb-chat-recording__dot"></span><span>Идёт запись</span><span id="chatRecordingTime">0:00</span><span class="vb-chat-recording__wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div id="chatRecording" class="vb-chat-recording" style="display:none"><span class="vb-chat-recording__dot"></span><span id="chatRecordingLabel">Идёт запись</span><span id="chatRecordingTime">0:00</span><span class="vb-chat-recording__wave"><i></i><i></i><i></i><i></i><i></i></span></div>
 
   <div id="chatAttachMenu" class="vb-chat-attach-menu" style="display:none"><button id="chatMenuGallery" type="button">🖼 Галерея</button><button id="chatMenuDoc" type="button">📄 Документ</button></div>
   <textarea id="chatInput" placeholder="Сообщение, фото, документ" style="width:100%;height:48px;box-sizing:border-box;padding:10px 88px 10px 12px;border:1px solid #e0e0e0;border-radius:10px;resize:none;font-family:inherit;font-size:14px;outline:none;background:#fff;"></textarea>
@@ -3426,6 +3426,7 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
   var chatCameraModal = null, camStream = null;
   var isMobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
   var beepCtx = null, recordTick = null, recordStartedAt = 0;
+  var discardRecording = false, pointerStartY = 0, cancelState = false, voiceAbort = null, chatRecordingLabel = document.getElementById('chatRecordingLabel');
   var chatPending = document.getElementById('chatPending');
   var chatPendingName = document.getElementById('chatPendingName');
   var chatPendingRemove = document.getElementById('chatPendingRemove');
@@ -3481,6 +3482,59 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
     messages.scrollTop = messages.scrollHeight;
   }
 
+  function addVoicePendingBubble() {
+    var wrap = document.createElement('div');
+    wrap.style.display = 'flex';
+    wrap.style.justifyContent = 'flex-end';
+    wrap.style.marginBottom = '10px';
+    var b = document.createElement('div');
+    b.className = 'vb-chat-voice-bubble';
+    b.style.background = '#6c4cf1';
+    b.style.color = '#fff';
+    b.style.padding = '8px 10px';
+    b.style.borderRadius = '12px';
+    b.style.borderTopRightRadius = '4px';
+    b.style.maxWidth = '80%';
+    b.style.wordWrap = 'break-word';
+    b.style.display = 'flex';
+    b.style.alignItems = 'center';
+    b.style.gap = '6px';
+    var icon = document.createElement('span');
+    icon.className = 'vb-chat-voice-icon';
+    var svg = document.querySelector('#chatMic svg');
+    if (svg) icon.innerHTML = svg.outerHTML;
+    var spinner = document.createElement('span');
+    spinner.className = 'vb-chat-voice-spinner';
+    var txt = document.createElement('span');
+    txt.className = 'vb-chat-voice-text';
+    var cancel = document.createElement('button');
+    cancel.type = 'button';
+    cancel.className = 'vb-chat-voice-cancel';
+    cancel.setAttribute('aria-label', 'Отменить отправку голосового');
+    cancel.title = 'Отменить отправку';
+    cancel.textContent = '×';
+    b.appendChild(icon); b.appendChild(spinner); b.appendChild(txt); b.appendChild(cancel);
+    wrap.appendChild(b);
+    messages.appendChild(wrap);
+    messages.scrollTop = messages.scrollHeight;
+    return { wrap: wrap, bubble: b, spinner: spinner, text: txt, cancel: cancel };
+  }
+  function finishVoiceBubble(p, text) {
+    if (!p) return;
+    if (p.spinner && p.spinner.parentNode) p.spinner.parentNode.removeChild(p.spinner);
+    if (p.cancel && p.cancel.parentNode) p.cancel.parentNode.removeChild(p.cancel);
+    if (p.text) p.text.textContent = text || '';
+    try { messages.scrollTop = messages.scrollHeight; } catch (e) {}
+  }
+  function removeVoiceBubble(p) {
+    if (p && p.wrap && p.wrap.parentNode) p.wrap.parentNode.removeChild(p.wrap);
+  }
+  function setRecordingCancel(state) {
+    if (cancelState === state) return;
+    cancelState = state;
+    if (chatRecording) chatRecording.classList.toggle('is-cancel', !!state);
+    if (chatRecordingLabel) chatRecordingLabel.textContent = state ? 'Отпустите, чтобы отменить' : 'Идёт запись';
+  }
   function addBotMessage(text) {
     text = String(text || '');
     if (text) text = text.charAt(0).toUpperCase() + text.slice(1);
@@ -3755,6 +3809,8 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
       mr.onstop = function() {
         recording = false;
         hideRecording();
+        setRecordingCancel(false);
+        var discard = discardRecording; discardRecording = false;
         if (chatMic) chatMic.classList.remove('active');
         clearTimeout(recordTimer);
         try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
@@ -3762,25 +3818,40 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
         recordChunks = [];
         if (!blob.size) { setStatus('Не удалось записать голос'); setBotStatus('Онлайн', false); return; }
         if (blob.size > 12 * 1024 * 1024) { setStatus('Голосовое слишком длинное'); setBotStatus('Онлайн', false); return; }
+        if (discard) { setBotStatus('Онлайн', false); return; }
+        var pendingVoice = addVoicePendingBubble();
+        voiceAbort = (window.AbortController ? new AbortController() : null);
+        if (pendingVoice && pendingVoice.cancel) {
+          pendingVoice.cancel.addEventListener('click', function() {
+            if (voiceAbort) voiceAbort.abort();
+            removeVoiceBubble(pendingVoice);
+            setBotStatus('Онлайн', false);
+          });
+        }
         setStatus('Распознаю голос...');
         setBotStatus('Сейчас отвечу...', true);
         fileToDataURL(blob).then(function(dataUrl) {
           return fetch('/tilda/voice', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ data: dataUrl, session_id: sessionId, visitor_id: visitorId, context: 'Диалог в виджете на сайте. Клиент прислал голосовое сообщение. Учитывай расшифровку и продолжай разговор без приветствия.' })
+            body: JSON.stringify({ data: dataUrl, session_id: sessionId, visitor_id: visitorId, context: 'Диалог в виджете на сайте. Клиент прислал голосовое сообщение. Учитывай расшифровку и продолжай разговор без приветствия.' }),
+            signal: voiceAbort ? voiceAbort.signal : undefined
           });
         }).then(function(r) { return r.json(); }).then(function(data) {
           if (data && data.error) throw new Error(data.error);
-          addUserMessage('🎤 ' + (data.transcript || 'Голосовое сообщение'));
+          finishVoiceBubble(pendingVoice, data.transcript || 'Голосовое сообщение');
+          voiceAbort = null;
           var rawReply = data.reply || 'Нет ответа';
           handleScroll(rawReply);
           addBotMessage(cleanReply(rawReply));
           setStatus('');
           setBotStatus('Онлайн', false);
         }).catch(function(err) {
+          if (err && err.name === 'AbortError') return;
+          finishVoiceBubble(pendingVoice, 'Не удалось распознать голос');
           addBotMessage((err && err.message) || 'Не удалось распознать голос. Попробуйте ещё раз или напишите текстом.');
           setStatus('');
+          voiceAbort = null;
           setBotStatus('Онлайн', false);
         });
       };
@@ -3910,17 +3981,30 @@ const elements=record.querySelectorAll('.t1370 [data-vibeblock-anchor]');const a
       e.preventDefault();
       try { chatMic.setPointerCapture(e.pointerId); } catch (x) {}
       voiceHeld = true;
+      pointerStartY = (typeof e.clientY === 'number' ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : 0));
+      setRecordingCancel(false);
       playBeep(880, 0.07, 0.05);
       startVoice();
     });
     chatMic.addEventListener('pointerup', function() {
       voiceHeld = false;
+      var cancelNow = cancelState;
+      setRecordingCancel(false);
       playBeep(520, 0.1, 0.05);
-      if (recording && recorder) { try { recorder.stop(); } catch (e) {} }
+      if (recording && recorder) { discardRecording = cancelNow; try { recorder.stop(); } catch (e) {} }
     });
     chatMic.addEventListener('pointercancel', function() {
       voiceHeld = false;
+      discardRecording = true;
+      setRecordingCancel(false);
       if (recording && recorder) { try { recorder.stop(); } catch (e) {} }
+    });
+    chatMic.addEventListener('pointermove', function(e) {
+      if (!recording) return;
+      var y = (typeof e.clientY === 'number' ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : 0));
+      if (!y) return;
+      var dy = pointerStartY - y;
+      setRecordingCancel(dy > 60);
     });
     chatMic.addEventListener('contextmenu', function(e) { e.preventDefault(); });
   }
@@ -4903,5 +4987,17 @@ body.vb-santa-modal-open{overflow:hidden}
 #chatCameraModal .vb-cam-bottom{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;background:#0b0f18}
 #chatCameraShot{border:0;border-radius:999px;background:linear-gradient(135deg,#8b6bff,#c04cf0);color:#fff;font-weight:800;padding:11px 22px;cursor:pointer}
 #chatCameraModal .vb-cam-hint{color:#c9d4e6;font-size:10px;text-align:center;padding:0 12px 8px}
+</style>
+<style id="mainbot-voice-cancel">
+.vb-chat-recording.is-cancel{background:#4a1020;border:1px solid rgba(255,77,109,.45)}
+.vb-chat-recording.is-cancel .vb-chat-recording__dot{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+.vb-chat-voice-bubble{word-break:break-word}
+.vb-chat-voice-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.vb-chat-voice-icon svg{width:16px;height:16px}
+.vb-chat-voice-spinner{width:13px;height:13px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:vbChatSpin .8s linear infinite;flex:0 0 auto}
+.vb-chat-voice-text{white-space:pre-wrap}
+.vb-chat-voice-cancel{border:0;background:transparent;color:rgba(255,255,255,.7);font-size:17px;line-height:1;padding:0 0 0 2px;cursor:pointer;flex:0 0 auto}
+.vb-chat-voice-cancel:hover{color:#fff}
+@keyframes vbChatSpin{to{transform:rotate(360deg)}}
 </style>
 </body> </html>
